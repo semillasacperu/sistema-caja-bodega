@@ -1,0 +1,452 @@
+[
+    {
+        "sku": "LAC-001",
+        "nombre": "Leche Evaporada Entera Lata 400g",
+        "categoria": "Lácteos",
+        "precio_unitario": "4.20",
+        "stock_actual": 48,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/416978/pexels-photo-416978.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-002",
+        "nombre": "Leche Evaporada Deslactosada 400g",
+        "categoria": "Lácteos",
+        "precio_unitario": "4.50",
+        "stock_actual": 36,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/248412/pexels-photo-248412.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-003",
+        "nombre": "Yogurt Bebible Fresa Botella 1L",
+        "categoria": "Lácteos",
+        "precio_unitario": "6.80",
+        "stock_actual": 24,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/1435706/pexels-photo-1435706.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-004",
+        "nombre": "Yogurt Griego Natural Vaso 170g",
+        "categoria": "Lácteos",
+        "precio_unitario": "3.90",
+        "stock_actual": 30,
+        "unidad_medida": "VASO",
+        "image_url": "https://images.pexels.com/photos/704971/pexels-photo-704971.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-005",
+        "nombre": "Mantequilla con Sal Barra 200g",
+        "categoria": "Lácteos",
+        "precio_unitario": "7.50",
+        "stock_actual": 22,
+        "unidad_medida": "BARRA",
+        "image_url": "https://images.pexels.com/photos/531334/pexels-photo-531334.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-006",
+        "nombre": "Queso Fresco Pasteurizado 250g",
+        "categoria": "Lácteos",
+        "precio_unitario": "9.20",
+        "stock_actual": 18,
+        "unidad_medida": "PAQ",
+        "image_url": "https://images.pexels.com/photos/821365/pexels-photo-821365.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-007",
+        "nombre": "Queso Edam Tajado Empaque 150g",
+        "categoria": "Lácteos",
+        "precio_unitario": "8.90",
+        "stock_actual": 20,
+        "unidad_medida": "PAQ",
+        "image_url": "https://images.pexels.com/photos/773253/pexels-photo-773253.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-008",
+        "nombre": "Leche Condensada Lata 397g",
+        "categoria": "Lácteos",
+        "precio_unitario": "6.40",
+        "stock_actual": 25,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/5946081/pexels-photo-5946081.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-009",
+        "nombre": "Bebida Lactea Chocolate 200ml",
+        "categoria": "Lácteos",
+        "precio_unitario": "2.20",
+        "stock_actual": 60,
+        "unidad_medida": "CAJA",
+        "image_url": "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LAC-010",
+        "nombre": "Queso Mozzarella Rallado 200g",
+        "categoria": "Lácteos",
+        "precio_unitario": "10.50",
+        "stock_actual": 16,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/4109998/pexels-photo-4109998.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-001",
+        "nombre": "Atún en Filete Aceite Vegetal 170g",
+        "categoria": "Enlatados",
+        "precio_unitario": "5.60",
+        "stock_actual": 50,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-002",
+        "nombre": "Atún Trozos en Agua y Sal 170g",
+        "categoria": "Enlatados",
+        "precio_unitario": "5.10",
+        "stock_actual": 45,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-003",
+        "nombre": "Duraznos en Almibar Mitades 820g",
+        "categoria": "Enlatados",
+        "precio_unitario": "9.80",
+        "stock_actual": 24,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-004",
+        "nombre": "Maiz Dulce Desgranado Lata 200g",
+        "categoria": "Enlatados",
+        "precio_unitario": "3.80",
+        "stock_actual": 35,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/547263/pexels-photo-547263.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-005",
+        "nombre": "Arvejas Verdes en Conserva 200g",
+        "categoria": "Enlatados",
+        "precio_unitario": "3.40",
+        "stock_actual": 32,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/255469/pexels-photo-255469.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-006",
+        "nombre": "Sardinas en Salsa de Tomate 155g",
+        "categoria": "Enlatados",
+        "precio_unitario": "4.70",
+        "stock_actual": 40,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-007",
+        "nombre": "Champinones Laminados Lata 184g",
+        "categoria": "Enlatados",
+        "precio_unitario": "6.20",
+        "stock_actual": 20,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/53404/pexels-photo-53404.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-008",
+        "nombre": "Pina en Rodajas en Almibar 567g",
+        "categoria": "Enlatados",
+        "precio_unitario": "8.40",
+        "stock_actual": 22,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/947879/pexels-photo-947879.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-009",
+        "nombre": "Frijoles Canarios en Conserva 300g",
+        "categoria": "Enlatados",
+        "precio_unitario": "4.60",
+        "stock_actual": 28,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ENL-010",
+        "nombre": "Pasta de Tomate Concentrada 170g",
+        "categoria": "Enlatados",
+        "precio_unitario": "3.10",
+        "stock_actual": 38,
+        "unidad_medida": "LATA",
+        "image_url": "https://images.pexels.com/photos/1435895/pexels-photo-1435895.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-001",
+        "nombre": "Agua Mineral sin Gas Botella 625ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "1.80",
+        "stock_actual": 80,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/327090/pexels-photo-327090.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-002",
+        "nombre": "Agua Mineral con Gas Botella 625ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "2.00",
+        "stock_actual": 50,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-003",
+        "nombre": "Gaseosa Cola Personal 500ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "2.50",
+        "stock_actual": 70,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-004",
+        "nombre": "Gaseosa Amarilla Familiar 1.5L",
+        "categoria": "Bebidas",
+        "precio_unitario": "6.50",
+        "stock_actual": 40,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/1292294/pexels-photo-1292294.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-005",
+        "nombre": "Jugo de Durazno Caja 1L",
+        "categoria": "Bebidas",
+        "precio_unitario": "5.20",
+        "stock_actual": 30,
+        "unidad_medida": "CAJA",
+        "image_url": "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-006",
+        "nombre": "Nectar de Mango Botella 300ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "2.00",
+        "stock_actual": 55,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/158053/pexels-photo-158053.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-007",
+        "nombre": "Bebida Rehidratante Limon 500ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "3.00",
+        "stock_actual": 42,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-008",
+        "nombre": "Te Verde Helado Botella 500ml",
+        "categoria": "Bebidas",
+        "precio_unitario": "2.80",
+        "stock_actual": 36,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/1194030/pexels-photo-1194030.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-009",
+        "nombre": "Cafe Instantaneo Frasco 50g",
+        "categoria": "Bebidas",
+        "precio_unitario": "11.90",
+        "stock_actual": 20,
+        "unidad_medida": "FRASCO",
+        "image_url": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "BEB-010",
+        "nombre": "Refresco en Polvo Sobre 25g",
+        "categoria": "Bebidas",
+        "precio_unitario": "1.20",
+        "stock_actual": 90,
+        "unidad_medida": "SOBRE",
+        "image_url": "https://images.pexels.com/photos/1337825/pexels-photo-1337825.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-001",
+        "nombre": "Arroz Superior Bolsa 1kg",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "4.60",
+        "stock_actual": 65,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-002",
+        "nombre": "Azucar Rubia Domestica Bolsa 1kg",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "4.10",
+        "stock_actual": 60,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/65882/pexels-photo-65882.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-003",
+        "nombre": "Aceite Vegetal Botella 900ml",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "8.80",
+        "stock_actual": 44,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/33783/olive-oil-salad-dressing-cooking-33783.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-004",
+        "nombre": "Fideos Spaghetti Bolsa 500g",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "2.90",
+        "stock_actual": 55,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-005",
+        "nombre": "Lenteja Bebe Bolsa 500g",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "3.70",
+        "stock_actual": 40,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/1392585/pexels-photo-1392585.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-006",
+        "nombre": "Harina sin Preparar Bolsa 1kg",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "4.30",
+        "stock_actual": 35,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/209446/pexels-photo-209446.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-007",
+        "nombre": "Avena en Hojuelas Bolsa 500g",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "3.60",
+        "stock_actual": 45,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/216951/pexels-photo-216951.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-008",
+        "nombre": "Sal de Mesa Yodada Bolsa 1kg",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "1.50",
+        "stock_actual": 70,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/1340116/pexels-photo-1340116.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-009",
+        "nombre": "Galletas de Soda Paquete 6u",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "3.20",
+        "stock_actual": 50,
+        "unidad_medida": "PAQ",
+        "image_url": "https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "ABA-010",
+        "nombre": "Chocolate para Taza Tableta 90g",
+        "categoria": "Abarrotes secos",
+        "precio_unitario": "3.50",
+        "stock_actual": 42,
+        "unidad_medida": "TAB",
+        "image_url": "https://images.pexels.com/photos/65882/pexels-photo-65882.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-001",
+        "nombre": "Detergente en Polvo Bolsa 800g",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "9.50",
+        "stock_actual": 34,
+        "unidad_medida": "BOLSA",
+        "image_url": "https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-002",
+        "nombre": "Lavavajilla Liquido Limon 500ml",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "6.20",
+        "stock_actual": 30,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/4239013/pexels-photo-4239013.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-003",
+        "nombre": "Jabon de Tocador Barra 115g",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "3.30",
+        "stock_actual": 52,
+        "unidad_medida": "BARRA",
+        "image_url": "https://images.pexels.com/photos/3735657/pexels-photo-3735657.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-004",
+        "nombre": "Shampoo Uso Diario Frasco 400ml",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "13.50",
+        "stock_actual": 24,
+        "unidad_medida": "FRASCO",
+        "image_url": "https://images.pexels.com/photos/3997993/pexels-photo-3997993.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-005",
+        "nombre": "Pasta Dental Proteccion 75ml",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "5.80",
+        "stock_actual": 36,
+        "unidad_medida": "TUBO",
+        "image_url": "https://images.pexels.com/photos/3735618/pexels-photo-3735618.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-006",
+        "nombre": "Papel Higienico Doble Hoja Paq 4u",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "7.20",
+        "stock_actual": 40,
+        "unidad_medida": "PAQ",
+        "image_url": "https://images.pexels.com/photos/3951387/pexels-photo-3951387.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-007",
+        "nombre": "Lejia Tradicional Galonera 1L",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "4.40",
+        "stock_actual": 32,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/4099354/pexels-photo-4099354.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-008",
+        "nombre": "Esponja Fibra Multiuso Pack 2u",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "2.60",
+        "stock_actual": 45,
+        "unidad_medida": "PACK",
+        "image_url": "https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-009",
+        "nombre": "Desodorante Roll-On 50ml",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "9.90",
+        "stock_actual": 26,
+        "unidad_medida": "UND",
+        "image_url": "https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        "sku": "LIM-010",
+        "nombre": "Suavizante de Ropa Botella 800ml",
+        "categoria": "Limpieza y Cuidado Personal",
+        "precio_unitario": "8.70",
+        "stock_actual": 28,
+        "unidad_medida": "BOT",
+        "image_url": "https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg?auto=compress&cs=tinysrgb&w=600"
+    }
+]

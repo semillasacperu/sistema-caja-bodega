@@ -1,0 +1,1 @@
+"""Paquete de pruebas unitarias e integración para sistema_caja."""
