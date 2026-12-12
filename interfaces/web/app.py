@@ -70,7 +70,7 @@ def _serializar_decimal(valor: Any) -> str:
 
 def create_app() -> FastAPI:
     settings = AppSettings.cargar()
-    db_manager = DatabaseManager(settings)
+    db_manager = DatabaseManager(settings.db_path, settings.backups_dir, settings.migrations_dir)
     db_manager.inicializar()
 
     auth_service = AuthService(db_manager)
@@ -342,4 +342,5 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
 
