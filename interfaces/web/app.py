@@ -86,7 +86,7 @@ def create_app() -> FastAPI:
 
     printer = ComprobantePrinter(settings.app_name, settings.notas_venta_dir, settings.reportes_dir)
     formal_printer = ComprobanteFormalPrinter(settings.app_name, settings.boletas_dir, settings.facturas_dir)
-    exporter = ExportadorAnalitico(settings)
+    exporter = ExportadorAnalitico(settings.reportes_dir)
 
     app = FastAPI(title="Sistema de Caja Bodega - Interfaz Web", version="1.0.0")
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -342,6 +342,7 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
 
 
 
