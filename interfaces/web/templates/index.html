@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Caja Bodega — POS & Arqueo</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --primary: #0f294a;
+            --primary-hover: #1e3a8a;
+            --accent: #0f766e;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #b91c1c;
+            --success: #047857;
+            --radius: 14px;
+            --shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.45;
+        }
+
+        .topbar {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .brand span {
+            color: #99f6e4;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        .user-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 22px auto;
+            padding: 0 18px 40px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .login-box {
+            max-width: 410px;
+            margin: 56px auto;
+        }
+
+        .login-box h2 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .login-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-accent:hover {
+            opacity: 0.92;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.82rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .pos-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .pos-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .filters-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 210px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.92rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+            gap: 14px;
+        }
+
+        .prod-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .prod-img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+
+        .prod-body {
+            padding: 11px;
+        }
+
+        .prod-sku {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .prod-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin: 3px 0 6px;
+        }
+
+        .prod-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            margin-bottom: 9px;
+        }
+
+        .prod-price {
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .prod-stock {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            gap: 8px;
+        }
+
+        .toast {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        .toast.ok {
+            display: block;
+            background: #ecfdf5;
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
+
+        .toast.err {
+            display: block;
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .section-gap {
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .links-row {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .links-row a {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">Sistema de Caja Bodega <span>POS • Arqueo • Comprobantes</span></div>
+        <div id="user-bar" class="user-bar hidden">
+            <span id="user-info" class="badge"></span>
+            <button id="btn-logout" class="btn btn-outline btn-sm">Salir</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- LOGIN -->
+        <section id="login-section" class="card login-box">
+            <h2>Iniciar Sesión</h2>
+            <p>Credencial inicial: <strong>admin</strong> / <strong>admin123</strong></p>
+            <div class="field">
+                <label for="login-user">Usuario</label>
+                <input id="login-user" type="text" value="admin" autocomplete="username" />
+            </div>
+            <div class="field">
+                <label for="login-pass">Contraseña</label>
+                <input id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <button id="btn-login" class="btn btn-primary" style="width:100%;">Ingresar al Sistema</button>
+            <div id="login-msg" class="toast"></div>
+        </section>
+
+        <!-- APP PRINCIPAL -->
+        <section id="app-section" class="hidden">
+            <!-- ARQUEO Y TURNO -->
+            <div class="stats-grid">
+                <div class="card">
+                    <div class="stat-label">Estado del Turno</div>
+                    <div id="stat-turno" class="stat-value">CERRADO</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                        <input id="input-saldo-inicial" type="number" step="0.01" value="50.00"
+                            style="width:95px; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;" />
+                        <button id="btn-abrir-turno" class="btn btn-accent btn-sm">Abrir</button>
+                        <button id="btn-cerrar-turno" class="btn btn-danger btn-sm">Cerrar y Respaldar</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Efectivo Esperado</div>
+                    <div id="stat-efectivo" class="stat-value">S/ 0.00</div>
+                    <div id="stat-ops" class="prod-stock" style="margin-top:6px;">0 operaciones</div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Digital Neto (Yape / Plin)</div>
+                    <div id="stat-digital" class="stat-value">S/ 0.00</div>
+                    <div class="prod-stock" style="margin-top:6px;">Comisión 1% aplicada</div>
+                </div>
+                <div class="card">
+                    <div class="stat-label">Total Neto Acumulado</div>
+                    <div id="stat-total" class="stat-value">S/ 0.00</div>
+                    <div class="prod-stock" style="margin-top:6px;">Cálculo Decimal exacto</div>
+                </div>
+            </div>
+
+            <div id="global-msg" class="toast" style="margin-bottom:14px;"></div>
+
+            <!-- POS: CATÁLOGO + CARRITO -->
+            <div class="pos-layout">
+                <div class="card">
+                    <div class="filters-bar">
+                        <input id="search-prod" class="search-input" type="text"
+                            placeholder="Buscar por SKU o nombre (ej. ABA-001, Aceite, Leche)..." />
+                        <div id="category-buttons" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                    </div>
+                    <div id="products-grid" class="products-grid"></div>
+                </div>
+
+                <aside class="card">
+                    <h3 style="color:var(--primary); margin-bottom:10px;">Carrito de Venta</h3>
+                    <div id="cart-items"></div>
+                    <div
+                        style="margin-top:12px; font-weight:800; font-size:1.05rem; display:flex; justify-content:space-between;">
+                        <span>Subtotal Bruto:</span>
+                        <span id="cart-subtotal">S/ 0.00</span>
+                    </div>
+
+                    <div class="field" style="margin-top:14px;">
+                        <label for="medio-pago">Medio de pago</label>
+                        <select id="medio-pago">
+                            <option value="EFECTIVO">1 - Efectivo (0% comisión)</option>
+                            <option value="YAPE">2 - Yape (1% comisión)</option>
+                            <option value="PLIN">3 - Plin (1% comisión)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="cliente-nombre">Cliente</label>
+                        <input id="cliente-nombre" type="text" value="CLIENTE VARIOS" />
+                    </div>
+                    <button id="btn-registrar-venta" class="btn btn-primary" style="width:100%;">Emitir Nota de
+                        Venta</button>
+
+                    <div id="last-nota-box" class="hidden"
+                        style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+                        <div style="font-size:0.9rem; font-weight:700; color:var(--accent);" id="last-nota-resumen">
+                        </div>
+                        <div id="last-nota-links" class="links-row"></div>
+
+                        <!-- BOLETA / FACTURA -->
+                        <div style="margin-top:12px;">
+                            <div style="font-size:0.85rem; font-weight:700; margin-bottom:6px;">Emitir Boleta o Factura
+                                (IGV)</div>
+                            <div class="field">
+                                <select id="comp-tipo">
+                                    <option value="BOLETA">Boleta (DNI 8 dígitos)</option>
+                                    <option value="FACTURA">Factura (RUC 11 dígitos)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <input id="comp-doc" type="text" placeholder="DNI (8 dígitos) o RUC (11 dígitos)" />
+                            </div>
+                            <div class="field">
+                                <input id="comp-razon" type="text" placeholder="Nombre completo o Razón Social" />
+                            </div>
+                            <div class="field">
+                                <input id="comp-dir" type="text" value="Lima, Perú" placeholder="Dirección" />
+                            </div>
+                            <button id="btn-emitir-comp" class="btn btn-accent btn-sm" style="width:100%;">Generar
+                                Comprobante Formal</button>
+                            <div id="comp-links" class="links-row"></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- CORTES Y RESÚMENES -->
+            <div class="card section-gap">
+                <h3 style="color:var(--primary); margin-bottom:12px;">Resúmenes y Cortes de Venta</h3>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:end;">
+                    <div class="field" style="margin:0; min-width:140px;">
+                        <label for="rep-tipo">Periodo</label>
+                        <select id="rep-tipo">
+                            <option value="dia">Día (YYYY-MM-DD)</option>
+                            <option value="semana">Semana (YYYY-WXX)</option>
+                            <option value="mes">Mes (YYYY-MM)</option>
+                            <option value="anio">Año (YYYY)</option>
+                        </select>
+                    </div>
+                    <div class="field" style="margin:0; min-width:180px;">
+                        <label for="rep-valor">Valor del periodo</label>
+                        <input id="rep-valor" type="text" placeholder="Ej. 2026-12-12" />
+                    </div>
+                    <button id="btn-consultar-rep" class="btn btn-primary">Consultar Corte</button>
+                </div>
+                <div id="rep-resultado" style="margin-top:12px; font-size:0.92rem;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
