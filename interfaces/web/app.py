@@ -84,7 +84,7 @@ def create_app() -> FastAPI:
     comprobante_service = ComprobanteFormalService(db_manager)
     reporte_service = ReporteService(db_manager)
 
-    printer = ComprobantePrinter(settings.notas_venta_dir, settings.reportes_dir)
+    printer = ComprobantePrinter(settings.notas_venta_dir)
     formal_printer = ComprobanteFormalPrinter(settings)
     exporter = ExportadorAnalitico(settings)
 
@@ -342,6 +342,7 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
 
 
 
