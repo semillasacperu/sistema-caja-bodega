@@ -25,9 +25,11 @@ class AppSettings:
     api_host: str
     api_port: int
 
-@classmethod
+    @classmethod
     def cargar(cls, root_dir: Path | None = None) -> "AppSettings":
         return load_settings(root_dir=root_dir)
+
+
 
 def load_settings(root_dir: Path | None = None) -> AppSettings:
     base = (root_dir or Path(__file__).resolve().parent.parent).resolve()
