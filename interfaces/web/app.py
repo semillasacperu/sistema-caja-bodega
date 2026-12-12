@@ -80,7 +80,7 @@ def create_app() -> FastAPI:
     catalog_service = CatalogService(catalog_repo, settings.seed_catalog_path)
     catalog_service.cargar_catalogo_inicial()
 
-    caja_service = CajaService(db_manager, catalog_service)
+    caja_service = CajaService(db_manager, comision_digital_pct=settings.comision_digital_pct, catalog_service=catalog_service)
     comprobante_service = ComprobanteFormalService(db_manager)
     reporte_service = ReporteService(db_manager)
 
@@ -342,6 +342,7 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
 
 
 
