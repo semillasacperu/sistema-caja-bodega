@@ -84,8 +84,8 @@ def create_app() -> FastAPI:
     comprobante_service = ComprobanteFormalService(db_manager)
     reporte_service = ReporteService(db_manager)
 
-    printer = ComprobantePrinter(settings.notas_venta_dir, settings.reportes_dir)
-    formal_printer = ComprobanteFormalPrinter(settings)
+    printer = ComprobantePrinter(settings.app_name, settings.notas_venta_dir, settings.reportes_dir)
+    formal_printer = ComprobanteFormalPrinter(settings.app_name, settings.boletas_dir, settings.facturas_dir)
     exporter = ExportadorAnalitico(settings)
 
     app = FastAPI(title="Sistema de Caja Bodega - Interfaz Web", version="1.0.0")
@@ -342,6 +342,8 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
 
 
 
