@@ -90,7 +90,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="Sistema de Caja Bodega - Interfaz Web", version="1.0.0")
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-web_output_dir = settings.root_dir / "output"
+    web_output_dir = settings.root_dir / "output"
     web_output_dir.mkdir(parents=True, exist_ok=True)
     app.mount("/output", StaticFiles(directory=str(web_output_dir)), name="output")
 
@@ -342,3 +342,4 @@ web_output_dir = settings.root_dir / "output"
 
 
 app = create_app()
+
