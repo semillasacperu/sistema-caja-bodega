@@ -340,8 +340,11 @@ def create_app() -> FastAPI:
         except Exception as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    return app
+
 
 app = create_app()
+
 
 
 
