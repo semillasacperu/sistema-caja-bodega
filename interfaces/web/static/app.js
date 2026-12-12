@@ -233,6 +233,35 @@ document.getElementById("btn-cerrar-turno").onclick = async () => {
 
 document.getElementById("search-prod").addEventListener("input", () => cargarCatalogo());
 
+function resetearFormularioVenta() {
+  state.carrito = [];
+  renderCarrito();
+
+  const clienteInput = document.getElementById("cliente-nombre");
+  if (clienteInput) clienteInput.value = "CLIENTE VARIOS";
+
+  const medioPagoSelect = document.getElementById("medio-pago");
+  if (medioPagoSelect && medioPagoSelect.options.length > 0) {
+    medioPagoSelect.selectedIndex = 0;
+  }
+
+  [
+    "comprobante-doc",
+    "doc-cliente",
+    "ruc-dni",
+    "comprobante-nombre",
+    "razon-social",
+    "comprobante-direccion",
+    "direccion-cliente",
+    "comp-doc",
+    "comp-razon",
+    "comp-dir"
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+}
+
 document.getElementById("btn-registrar-venta").onclick = async () => {
     const gMsg = document.getElementById("global-msg");
     try {
@@ -241,18 +270,7 @@ document.getElementById("btn-registrar-venta").onclick = async () => {
             method: "POST",
             body: JSON.stringify({
                 username: state.usuario.username,
-                function resetearFormularioVenta() {
-                    resetearFormularioVenta();
-
-  const clienteInput = document.getElementById("cliente-nombre");
-                    if(clienteInput) clienteInput.value = "CLIENTE VARIOS";
-
-                    const medioPagoSelect = document.getElementById("medio-pago");
-                    if(medioPagoSelect && medioPagoSelect.options.length > 0) {
-                        medioPagoSelect.selectedIndex = 0;
-                    }
-
-                    [
+                                    [
                         "comprobante-doc",
                         "doc-cliente",
                         "ruc-dni",
@@ -337,3 +355,4 @@ document.getElementById("btn-consultar-rep").onclick = async () => {
         showToast(gMsg, err.message, false);
     }
 };
+
