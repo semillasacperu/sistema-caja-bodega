@@ -90,7 +90,9 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="Sistema de Caja Bodega - Interfaz Web", version="1.0.0")
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
-    app.mount("/output", StaticFiles(directory=str(settings.output_dir)), name="output")
+web_output_dir = settings.root_dir / "output"
+    web_output_dir.mkdir(parents=True, exist_ok=True)
+    app.mount("/output", StaticFiles(directory=str(web_output_dir)), name="output")
 
     def _resolver_usuario(username: str) -> Usuario:
         limpio = username.strip().lower()
@@ -244,7 +246,7 @@ def create_app() -> FastAPI:
 
             def _rel_output(p: Path) -> str:
                 try:
-                    rel = p.resolve().relative_to(settings.output_dir.resolve())
+                    rel = p.resolve().relative_to(web_output_dir.resolve())
                     return f"/output/{rel.as_posix()}"
                 except ValueError:
                     return f"/output/{p.name}"
@@ -288,7 +290,7 @@ def create_app() -> FastAPI:
 
             def _rel_output(p: Path) -> str:
                 try:
-                    rel = p.resolve().relative_to(settings.output_dir.resolve())
+                    rel = p.resolve().relative_to(web_output_dir.resolve())
                     return f"/output/{rel.as_posix()}"
                 except ValueError:
                     return f"/output/{p.name}"
