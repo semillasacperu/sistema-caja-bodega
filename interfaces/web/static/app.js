@@ -241,52 +241,52 @@ document.getElementById("btn-registrar-venta").onclick = async () => {
             method: "POST",
             body: JSON.stringify({
                 username: state.usuario.username,
-function resetearFormularioVenta() {
-  resetearFormularioVenta();
+                function resetearFormularioVenta() {
+                    resetearFormularioVenta();
 
   const clienteInput = document.getElementById("cliente-nombre");
-  if (clienteInput) clienteInput.value = "CLIENTE VARIOS";
+                    if(clienteInput) clienteInput.value = "CLIENTE VARIOS";
 
-  const medioPagoSelect = document.getElementById("medio-pago");
-  if (medioPagoSelect && medioPagoSelect.options.length > 0) {
-    medioPagoSelect.selectedIndex = 0;
-  }
+                    const medioPagoSelect = document.getElementById("medio-pago");
+                    if(medioPagoSelect && medioPagoSelect.options.length > 0) {
+                        medioPagoSelect.selectedIndex = 0;
+                    }
 
-  [
-    "comprobante-doc",
-    "doc-cliente",
-    "ruc-dni",
-    "comprobante-nombre",
-    "razon-social",
-    "comprobante-direccion",
-    "direccion-cliente"
-  ].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-}
+                    [
+                        "comprobante-doc",
+                        "doc-cliente",
+                        "ruc-dni",
+                        "comprobante-nombre",
+                        "razon-social",
+                        "comprobante-direccion",
+                        "direccion-cliente"
+                    ].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (el) el.value = "";
+                    });
+    }
                 medio_pago: document.getElementById("medio-pago").value,
-                cliente_nombre: document.getElementById("cliente-nombre").value,
-                items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
+        cliente_nombre: document.getElementById("cliente-nombre").value,
+            items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
             }),
         });
-        state.ultimaNota = res;
-        resetearFormularioVenta();
-        await cargarCatalogo();
-        await cargarTurno();
+state.ultimaNota = res;
+resetearFormularioVenta();
+await cargarCatalogo();
+await cargarTurno();
 
-        document.getElementById("last-nota-box").classList.remove("hidden");
-        document.getElementById("last-nota-resumen").textContent =
-            `Nota ${res.numero_nota} emitida • Neto: ${res.monto_neto_fmt}`;
-        document.getElementById("last-nota-links").innerHTML = `
+document.getElementById("last-nota-box").classList.remove("hidden");
+document.getElementById("last-nota-resumen").textContent =
+    `Nota ${res.numero_nota} emitida • Neto: ${res.monto_neto_fmt}`;
+document.getElementById("last-nota-links").innerHTML = `
       <a href="${res.archivos.pdf}" target="_blank">Descargar PDF</a>
       <a href="${res.archivos.txt}" target="_blank">Ver TXT</a>
     `;
-        document.getElementById("comp-links").innerHTML = "";
-        showToast(gMsg, `Venta registrada: ${res.numero_nota} (${res.monto_neto_fmt}).`, true);
+document.getElementById("comp-links").innerHTML = "";
+showToast(gMsg, `Venta registrada: ${res.numero_nota} (${res.monto_neto_fmt}).`, true);
     } catch (err) {
-        showToast(gMsg, err.message, false);
-    }
+    showToast(gMsg, err.message, false);
+}
 };
 
 document.getElementById("btn-emitir-comp").onclick = async () => {
