@@ -77,7 +77,7 @@ def create_app() -> FastAPI:
     auth_service.asegurar_admin_inicial()
 
     catalog_repo = CatalogRepository(db_manager)
-    catalog_service = CatalogService(catalog_repo)
+    catalog_service = CatalogService(catalog_repo, settings.seed_catalog_path)
     catalog_service.asegurar_catalogo_semilla()
 
     caja_service = CajaService(db_manager, catalog_service)
@@ -342,5 +342,6 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
 
 
