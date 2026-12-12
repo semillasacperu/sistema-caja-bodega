@@ -234,6 +234,77 @@ showToast(gMsg, `Venta registrada: ${res.numero_nota} (${res.monto_neto_fmt}).`,
 }
 };
 
+function resetearFormularioVenta() {
+  state.carrito = [];
+  if (typeof renderCarrito === "function") {
+    renderCarrito();
+  }
+
+  const clienteInput = document.getElementById("cliente-nombre");
+  if (clienteInput) clienteInput.value = "CLIENTE VARIOS";
+
+  const medioPagoSelect = document.getElementById("medio-pago");
+  if (medioPagoSelect && medioPagoSelect.options.length > 0) {
+    medioPagoSelect.selectedIndex = 0;
+  }
+
+  [
+    "comprobante-doc",
+    "doc-cliente",
+    "ruc-dni",
+    "comprobante-nombre",
+    "razon-social",
+    "comprobante-direccion",
+    "direccion-cliente",
+    "comp-doc",
+    "comp-razon",
+    "comp-dir",
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+}
+window.resetearFormularioVenta = resetearFormularioVenta;
+
+document.getElementById("btn-registrar-venta").onclick = async () => {
+  const gMsg = document.getElementById("global-msg");
+  try {
+    if (!state.carrito || !state.carrito.length) {
+      throw new Error("Agrega al menos un producto al carrito.");
+    }
+    const medioEl = document.getElementById("medio-pago");
+    const clienteEl = document.getElementById("cliente-nombre");
+    const res = await api("/api/ventas", {
+      method: "POST",
+      body: JSON.stringify({
+        username: state.usuario && state.usuario.username ? state.usuario.username : "admin",
+        medio_pago: medioEl ? medioEl.value : "1",
+        cliente_nombre: clienteEl && clienteEl.value.trim() ? clienteEl.value.trim() : "CLIENTE VARIOS",
+        items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
+      }),
+    });
+    state.ultimaNota = res;
+    resetearFormularioVenta();
+    if (typeof cargarCatalogo === "function") await cargarCatalogo();
+    if (typeof cargarTurno === "function") await cargarTurno();
+    const notaBox = document.getElementById("last-nota-box");
+    if (notaBox) notaBox.classList.remove("hidden");
+    const notaRes = document.getElementById("last-nota-resumen");
+    if (notaRes) {
+      notaRes.textContent = `Nota ${res.numero_nota} emitida • Neto: ${res.monto_neto_fmt}`;
+    }
+    if (typeof showToast === "function" && gMsg) {
+      showToast(gMsg, `Nota de venta ${res.numero_nota} registrada.`, true);
+    }
+  } catch (err) {
+    if (typeof showToast === "function" && gMsg) {
+      showToast(gMsg, err.message, false);
+    } else {
+      alert(err.message);
+    }
+  }
+};
+
 document.getElementById("btn-emitir-comp").onclick = async () => {
     const gMsg = document.getElementById("global-msg");
     try {
