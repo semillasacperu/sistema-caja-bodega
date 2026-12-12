@@ -208,87 +208,14 @@ document.getElementById("btn-abrir-turno").onclick = async () => {
         const saldo = document.getElementById("input-saldo-inicial").value;
         const res = await api("/api/turno/abrir", {
             method: "POST",
-            body: JSON.stringify({ username: state.usuario.username, saldo_inicial: saldo }),
-        });
-        showToast(gMsg, res.mensaje, true);
-        await cargarTurno();
-    } catch (err) {
-        showToast(gMsg, err.message, false);
-    }
-};
-
-document.getElementById("btn-cerrar-turno").onclick = async () => {
-    const gMsg = document.getElementById("global-msg");
-    try {
-        const res = await api("/api/turno/cerrar", {
-            method: "POST",
-            body: JSON.stringify({ username: state.usuario.username }),
-        });
-        showToast(gMsg, res.mensaje, true);
-        await cargarTurno();
-    } catch (err) {
-        showToast(gMsg, err.message, false);
-    }
-};
-
-document.getElementById("search-prod").addEventListener("input", () => cargarCatalogo());
-
-function resetearFormularioVenta() {
-  state.carrito = [];
-  renderCarrito();
-
-  const clienteInput = document.getElementById("cliente-nombre");
-  if (clienteInput) clienteInput.value = "CLIENTE VARIOS";
-
-  const medioPagoSelect = document.getElementById("medio-pago");
-  if (medioPagoSelect && medioPagoSelect.options.length > 0) {
-    medioPagoSelect.selectedIndex = 0;
-  }
-
-  [
-    "comprobante-doc",
-    "doc-cliente",
-    "ruc-dni",
-    "comprobante-nombre",
-    "razon-social",
-    "comprobante-direccion",
-    "direccion-cliente",
-    "comp-doc",
-    "comp-razon",
-    "comp-dir"
-  ].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-}
-
-document.getElementById("btn-registrar-venta").onclick = async () => {
-    const gMsg = document.getElementById("global-msg");
-    try {
-        if (!state.carrito.length) throw new Error("Agrega al menos un producto al carrito.");
-        const res = await api("/api/ventas", {
-            method: "POST",
-            body: JSON.stringify({
-                username: state.usuario.username,
-                                    [
-                        "comprobante-doc",
-                        "doc-cliente",
-                        "ruc-dni",
-                        "comprobante-nombre",
-                        "razon-social",
-                        "comprobante-direccion",
-                        "direccion-cliente"
-                    ].forEach((id) => {
-                        const el = document.getElementById(id);
-                        if (el) el.value = "";
-                    });
-    }
-                medio_pago: document.getElementById("medio-pago").value,
-        cliente_nombre: document.getElementById("cliente-nombre").value,
-            items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
-            }),
-        });
-state.ultimaNota = res;
+            body: JSON.stringify({ username: state.usuario.username,
+          medio_pago: document.getElementById("medio-pago").value,
+          cliente_nombre: document.getElementById("cliente-nombre").value,
+          items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
+        }),
+      });
+      resetearFormularioVenta();
+      state.ultimaNota = res;
 resetearFormularioVenta();
 await cargarCatalogo();
 await cargarTurno();
