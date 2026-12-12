@@ -259,6 +259,7 @@ document.getElementById("btn-emitir-comp").onclick = async () => {
             `Comprobante ${res.serie_correlativo} • Base: ${res.subtotal_fmt} | IGV: ${res.igv_fmt} | Total: ${res.total_fmt}`,
             true
         );
+      resetearFormularioVenta();
     } catch (err) {
         showToast(gMsg, err.message, false);
     }
