@@ -241,14 +241,37 @@ document.getElementById("btn-registrar-venta").onclick = async () => {
             method: "POST",
             body: JSON.stringify({
                 username: state.usuario.username,
+function resetearFormularioVenta() {
+  resetearFormularioVenta();
+
+  const clienteInput = document.getElementById("cliente-nombre");
+  if (clienteInput) clienteInput.value = "CLIENTE VARIOS";
+
+  const medioPagoSelect = document.getElementById("medio-pago");
+  if (medioPagoSelect && medioPagoSelect.options.length > 0) {
+    medioPagoSelect.selectedIndex = 0;
+  }
+
+  [
+    "comprobante-doc",
+    "doc-cliente",
+    "ruc-dni",
+    "comprobante-nombre",
+    "razon-social",
+    "comprobante-direccion",
+    "direccion-cliente"
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+}
                 medio_pago: document.getElementById("medio-pago").value,
                 cliente_nombre: document.getElementById("cliente-nombre").value,
                 items: state.carrito.map((i) => ({ sku: i.sku, cantidad: i.cantidad })),
             }),
         });
         state.ultimaNota = res;
-        state.carrito = [];
-        renderCarrito();
+        resetearFormularioVenta();
         await cargarCatalogo();
         await cargarTurno();
 

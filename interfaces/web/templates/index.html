@@ -339,6 +339,23 @@
             font-size: 0.86rem;
         }
     </style>
+<style>
+.pos-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+  overflow: visible;
+}
+
+.pos-layout > aside.card {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+</style>
 </head>
 
 <body>
@@ -419,6 +436,9 @@
                         <span>Subtotal Bruto:</span>
                         <span id="cart-subtotal">S/ 0.00</span>
                     </div>
+<button id="btn-limpiar-venta" type="button" class="btn btn-secondary" style="margin-top:10px; width:100%;" onclick="resetearFormularioVenta()">
+  Limpiar venta
+</button>
 
                     <div class="field" style="margin-top:14px;">
                         <label for="medio-pago">Medio de pago</label>
