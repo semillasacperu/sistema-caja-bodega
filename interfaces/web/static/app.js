@@ -80,7 +80,8 @@ function renderProductos() {
   state.productos.forEach((p) => {
     const card = document.createElement("article");
     card.className = "prod-card";
-    const imgSrc = p.image_url && p.image_url.trim() ? p.image_url.trim() : fallbackImg;
+    const rawImg = (p.image_url || "").trim();
+    const imgSrc = !rawImg ? fallbackImg : (rawImg.startsWith("http") || rawImg.startsWith("/") || rawImg.startsWith("data:") ? rawImg : `/static/${rawImg.replace(/^static\//, "")}`);
     card.innerHTML = `
       <img class="prod-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';" />
       <div class="prod-body">
