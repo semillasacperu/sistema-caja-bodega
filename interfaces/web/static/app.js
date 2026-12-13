@@ -68,19 +68,21 @@ function renderCategorias() {
 }
 
 function renderProductos() {
-    const grid = document.getElementById("products-grid");
-    grid.innerHTML = "";
-    if (!state.productos.length) {
-        grid.innerHTML = `<p style="color:#64748b;">No se encontraron productos con ese filtro.</p>`;
-        return;
-    }
+  const grid = document.getElementById("products-grid");
+  grid.innerHTML = "";
+  if (!state.productos.length) {
+    grid.innerHTML = '<p style="color:#64748b;">No se encontraron productos con ese filtro.</p>';
+    return;
+  }
 
-    state.productos.forEach((p) => {
-        const card = document.createElement("article");
-        card.className = "prod-card";
-        const imgSrc = p.image_url || "https://via.placeholder.com/300x160?text=Bodega";
-        card.innerHTML = `
-      <img class="prod-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x160?text=Producto'" />
+  const fallbackImg = "/static/producto-fallback.svg";
+
+  state.productos.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "prod-card";
+    const imgSrc = p.image_url && p.image_url.trim() ? p.image_url.trim() : fallbackImg;
+    card.innerHTML = `
+      <img class="prod-img" src="${imgSrc}" alt="${p.nombre}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';" />
       <div class="prod-body">
         <div class="prod-sku">${p.sku} • ${p.categoria}</div>
         <div class="prod-name">${p.nombre}</div>
@@ -93,84 +95,11 @@ function renderProductos() {
         </button>
       </div>
     `;
-        const btn = card.querySelector("button");
-        btn.onclick = () => agregarAlCarrito(p);
-        grid.appendChild(card);
-    });
+    const btn = card.querySelector("button");
+    btn.onclick = () => agregarAlCarrito(p);
+    grid.appendChild(card);
+  });
 }
-
-function agregarAlCarrito(prod) {
-    const actual = state.carrito.find((i) => i.sku === prod.sku);
-    const cantActual = actual ? actual.cantidad : 0;
-    if (cantActual + 1 > prod.stock_actual) {
-        showToast(document.getElementById("global-msg"), `Stock insuficiente para ${prod.nombre} (máx: ${prod.stock_actual}).`, false);
-        return;
-    }
-    if (actual) {
-        actual.cantidad += 1;
-    } else {
-        state.carrito.push({
-            sku: prod.sku,
-            nombre: prod.nombre,
-            precio: Number(prod.precio_unitario),
-            cantidad: 1,
-            stock: prod.stock_actual,
-        });
-    }
-    renderCarrito();
-}
-
-function renderCarrito() {
-    const cont = document.getElementById("cart-items");
-    const subEl = document.getElementById("cart-subtotal");
-    cont.innerHTML = "";
-    let subtotal = 0;
-
-    if (!state.carrito.length) {
-        cont.innerHTML = `<p style="color:#64748b; font-size:0.88rem;">Carrito vacío. Selecciona productos del catálogo.</p>`;
-        subEl.textContent = "S/ 0.00";
-        return;
-    }
-
-    state.carrito.forEach((item, idx) => {
-        const linea = item.precio * item.cantidad;
-        subtotal += linea;
-        const row = document.createElement("div");
-        row.className = "cart-item";
-        row.innerHTML = `
-      <div>
-        <div style="font-weight:700;">${item.nombre}</div>
-        <div style="font-size:0.78rem; color:#64748b;">${item.sku} • ${fmtSoles(item.precio)} x ${item.cantidad}</div>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <strong>${fmtSoles(linea)}</strong>
-        <button type="button" class="btn btn-danger btn-sm" aria-label="Quitar">✕</button>
-      </div>
-    `;
-        row.querySelector("button").onclick = () => {
-            state.carrito.splice(idx, 1);
-            renderCarrito();
-        };
-        cont.appendChild(row);
-    });
-
-    subEl.textContent = fmtSoles(subtotal);
-}
-
-async function cargarCatalogo() {
-    const buscar = document.getElementById("search-prod").value.trim();
-    const params = new URLSearchParams();
-    if (state.categoriaActiva && state.categoriaActiva !== "TODAS") {
-        params.set("categoria", state.categoriaActiva);
-    }
-    if (buscar) params.set("buscar", buscar);
-    const data = await api(`/api/catalogo?${params.toString()}`);
-    state.categorias = data.categorias || [];
-    state.productos = data.productos || [];
-    renderCategorias();
-    renderProductos();
-}
-
 // Eventos
 document.getElementById("btn-login").onclick = async () => {
     const msgEl = document.getElementById("login-msg");
