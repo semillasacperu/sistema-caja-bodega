@@ -51,6 +51,7 @@ async function cargarTurno() {
 
 function renderCategorias() {
     const cont = document.getElementById("category-buttons");
+    if (!cont) return;
     const cats = Array.isArray(state.categorias) ? state.categorias : []; const todas = ["TODAS", ...cats];
     cont.innerHTML = "";
     todas.forEach((cat) => {
